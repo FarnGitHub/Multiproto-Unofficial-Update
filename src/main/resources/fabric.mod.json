@@ -5,13 +5,14 @@
   "name": "Multiproto",
   "description": "Protocol translation mod allowing Minecraft Beta 1.7.3 clients to connect to earlier Beta server versions.",
   "authors": [
-    "0n1"
+    "0n1",
+    "farnfarn02"
   ],
   "contact": {
     "homepage": "https://github.com/zr0n1/Multiproto",
     "sources": "https://github.com/zr0n1/Multiproto"
   },
-  "license": "LGPLv3",
+  "license": "CC0-1.0",
   "icon": "assets/multiproto/icon.png",
   "environment": "client",
   "entrypoints": {
@@ -19,30 +20,26 @@
       "com.github.zr0n1.multiproto.Multiproto",
       "com.github.zr0n1.multiproto.parity.optional.TextureParityHelper"
     ],
-    "gcapi": [
-      "com.github.zr0n1.multiproto.Multiproto"
-    ],
-    "gcapi:presave": [
+    "gcapi3": [
       "com.github.zr0n1.multiproto.Config"
     ],
-    "hmifabric:item_list_refresh": [
-      "com.github.zr0n1.multiproto.parity.HMIFabricIntegrationHelper"
+    "gcapi3:presave": [
+      "com.github.zr0n1.multiproto.Config"
     ]
   },
   "mixins": [
     "multiproto.mixins.json"
   ],
-  "depends": {
-    "minecraft": "1.0.0-beta.7.3",
-    "station-api-base": "*",
-    "gcapi": "*"
-  },
   "recommends": {
     "modmenu": "*"
   },
   "suggests": {
-    "mojangfixstationapi": "*",
-    "hmifabric": "*"
+    "mojangfixstationapi": "*"
+  },
+  "depends": {
+    "minecraft": "1.0.0-beta.7.3",
+    "station-api-base": "*",
+    "gcapi3": "*"
   },
   "custom": {
     "loom:injected_interfaces": {

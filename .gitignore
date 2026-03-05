@@ -31,4 +31,5 @@ bin/
 # fabric
 
 run/*
-lib/
+# Remove the following line to remove server.properties from your project.
+!server.properties

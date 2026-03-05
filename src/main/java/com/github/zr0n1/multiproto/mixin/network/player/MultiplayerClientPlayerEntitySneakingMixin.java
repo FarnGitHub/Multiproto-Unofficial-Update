@@ -2,6 +2,7 @@ package com.github.zr0n1.multiproto.mixin.network.player;
 
 import com.github.zr0n1.multiproto.protocol.ProtocolVersion;
 import com.github.zr0n1.multiproto.protocol.ProtocolVersionManager;
+import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.network.ClientNetworkHandler;
 import net.minecraft.client.network.MultiplayerClientPlayerEntity;
@@ -9,6 +10,7 @@ import net.minecraft.client.util.Session;
 import net.minecraft.entity.player.ClientPlayerEntity;
 import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.play.EntityAnimationPacket;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -37,5 +39,15 @@ public abstract class MultiplayerClientPlayerEntitySneakingMixin extends ClientP
         if (ProtocolVersionManager.isBefore(ProtocolVersion.BETA_8))
             handler.sendPacket(new EntityAnimationPacket(this, 105));
         else handler.sendPacket(packet);
+    }
+
+    public boolean isOnLadder() {
+        if (ProtocolVersionManager.isBeforeWithAlphaPlace(ProtocolVersion.BETA_11)) {
+            int x = MathHelper.floor(this.x);
+            int y = MathHelper.floor(this.boundingBox.minY);
+            int z = MathHelper.floor(this.z);
+            return super.isOnLadder() || this.world.getBlockId(x, y + 1, z) == Block.LADDER.id;
+        }
+        return super.isOnLadder();
     }
 }

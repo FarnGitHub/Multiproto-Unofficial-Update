@@ -20,7 +20,6 @@
     "parity.block.LeavesBlockParityMixin",
     "parity.block.SaplingBlockTextureMixin",
     "parity.entity.EntityAccessor",
-    "parity.hmifabric.UtilsAccessor",
     "parity.item.ToolItemAccessor",
     "parity.optional.block.FurnaceBlockTextureMixin",
     "parity.optional.block.RedstoneWireBlockTextureMixin",
@@ -47,4 +46,5 @@
   "injectors": {
     "defaultRequire": 1
   }
+
 }

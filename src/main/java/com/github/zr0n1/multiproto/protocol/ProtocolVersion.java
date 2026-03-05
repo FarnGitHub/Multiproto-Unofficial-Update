@@ -13,6 +13,10 @@ public class ProtocolVersion implements Comparable<ProtocolVersion> {
     public static final SortedSet<ProtocolVersion> BETA_PROTOCOL_VERSIONS = new TreeSet<>();
 
     /**
+     * Modified Alpha 1.2.6 for AlphaPlace Server, has similar network code to beta 1.7.3
+     */
+    public static final ProtocolVersion UB_2000 = new ProtocolVersion(2000, Type.UB_ALPHA, "1.2.6");
+    /**
      * Beta 1.7 - Beta 1.7.3
      */
     public static final ProtocolVersion BETA_14 = new ProtocolVersion(14, Type.BETA, "1.7", "1.7.3");
@@ -207,7 +211,11 @@ public class ProtocolVersion implements Comparable<ProtocolVersion> {
         /**
          * Beta 1.2 - Beta 1.7.3.
          */
-        BETA("Beta", "b", false);
+        BETA("Beta", "b", false),
+        /**
+         * Modified Alpha 1.2.6 for AlphaPlace Server, has similar network code to Beta 1.7.3.
+         */
+        UB_ALPHA("UberBukkit-Client Alpha", "ub_a", false);
 
         public final String label;
         public final String shortLabel;

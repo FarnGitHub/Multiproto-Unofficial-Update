@@ -1,5 +1,6 @@
 package com.github.zr0n1.multiproto.mixin.parity.optional.gui;
 
+import com.github.zr0n1.multiproto.Config;
 import com.github.zr0n1.multiproto.Multiproto;
 import com.github.zr0n1.multiproto.mixin.MultiprotoMixinPlugin;
 import com.github.zr0n1.multiproto.protocol.ProtocolVersion;
@@ -23,9 +24,9 @@ public abstract class InGameHudVersionTextMixin extends DrawContext {
 
     @Inject(method = "render", at = @At(value = "RETURN", shift = At.Shift.BY, by = -3))
     private void applyVersionNameParity(CallbackInfo ci) {
-        String custom = Multiproto.config.customVersionName;
+        String custom = Config.config.customVersionName;
         if ((!custom.isBlank() ||
-                (ProtocolVersionManager.isBefore(ProtocolVersion.BETA_13) && Multiproto.config.showVersion)) &&
+                (ProtocolVersionManager.isBefore(ProtocolVersion.BETA_13) && Config.config.showVersion)) &&
                 !minecraft.options.debugHud) {
             GL11.glPushMatrix();
             minecraft.textRenderer.drawWithShadow("Minecraft " +
@@ -41,7 +42,7 @@ public abstract class InGameHudVersionTextMixin extends DrawContext {
         if (minecraft.isWorldRemote()) {
             minecraft.textRenderer.drawWithShadow("Protocol version: " + version.nameRange(true)
                             + " (" + version.version + ")",
-                    2, (MultiprotoMixinPlugin.shouldApplyMojangFixStAPIDebugScreenIntegration() ? 116 : 100), 14737632);
+                    2, Config.config.debugYoffset, 14737632);
         }
     }
 }

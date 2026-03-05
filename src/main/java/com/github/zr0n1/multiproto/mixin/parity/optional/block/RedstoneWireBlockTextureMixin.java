@@ -1,5 +1,6 @@
 package com.github.zr0n1.multiproto.mixin.parity.optional.block;
 
+import com.github.zr0n1.multiproto.Config;
 import com.github.zr0n1.multiproto.Multiproto;
 import com.github.zr0n1.multiproto.parity.optional.TextureParityHelper;
 import com.github.zr0n1.multiproto.protocol.ProtocolVersion;
@@ -22,15 +23,19 @@ public abstract class RedstoneWireBlockTextureMixin extends Block {
 
     @Inject(method = "getTexture", at = @At("HEAD"), cancellable = true)
     private void applyTextureParity(int side, int meta, CallbackInfoReturnable<Integer> cir) {
-        if (ProtocolVersionManager.isBefore(ProtocolVersion.BETA_9) && Multiproto.config.textureParity) {
+        if (isBeforeWithAlphaPlace(ProtocolVersion.BETA_9) && Config.config.textureParity) {
             cir.setReturnValue(meta > 0 ? TextureParityHelper.redstoneWireTextures[1] : TextureParityHelper.redstoneWireTextures[0]);
         }
     }
 
     @Inject(method = "getColorMultiplier", at = @At("HEAD"), cancellable = true)
     private void applyTextureColorParity(BlockView blockView, int x, int y, int z, CallbackInfoReturnable<Integer> cir) {
-        if (ProtocolVersionManager.isBefore(ProtocolVersion.BETA_11) && Multiproto.config.textureParity) {
+        if (isBeforeWithAlphaPlace(ProtocolVersion.BETA_11) && Config.config.textureParity) {
             cir.setReturnValue(super.getColorMultiplier(blockView, x, y, z));
         }
+    }
+
+    private static boolean isBeforeWithAlphaPlace(ProtocolVersion target) {
+        return ProtocolVersionManager.isAlphaPlace() || ProtocolVersionManager.isBefore(target);
     }
 }

@@ -1,5 +1,6 @@
 package com.github.zr0n1.multiproto.parity.optional;
 
+import com.github.zr0n1.multiproto.Config;
 import com.github.zr0n1.multiproto.Multiproto;
 import com.github.zr0n1.multiproto.protocol.ProtocolVersion;
 import com.github.zr0n1.multiproto.protocol.ProtocolVersionManager;
@@ -23,13 +24,13 @@ public class TextureParityHelper {
     public static final int[] redstoneWireTextures = new int[2];
 
     @EventListener
-    void registerTextures(TextureRegisterEvent event) {
+    public void registerTextures(TextureRegisterEvent event) {
         applyParity();
     }
 
     public static void applyParity() {
         ExpandableAtlas terrain = Atlases.getTerrain();
-        if (ProtocolVersionManager.isBefore(ProtocolVersion.BETA_14) && Multiproto.config.textureParity) {
+        if (ProtocolVersionManager.isBeforeWithAlphaPlace(ProtocolVersion.BETA_14) && Config.config.textureParity) {
             Block.BRICKS.textureId = terrain.addTexture(Multiproto.NAMESPACE.id("block/bricks")).index;
             Block.COBBLESTONE.textureId = terrain.addTexture(Multiproto.NAMESPACE.id("block/cobblestone")).index;
             slabSideTextures[0] = terrain.addTexture(Multiproto.NAMESPACE.id("block/smooth_stone_slab_side")).index;
@@ -40,7 +41,7 @@ public class TextureParityHelper {
             Block.BRICKS.textureId = 7;
             Block.COBBLESTONE.textureId = 16;
         }
-        if (ProtocolVersionManager.isBefore(ProtocolVersion.BETA_9) && Multiproto.config.textureParity) {
+        if (ProtocolVersionManager.isBeforeWithAlphaPlace(ProtocolVersion.BETA_9) && Config.config.textureParity) {
             Block.REDSTONE_WIRE.textureId = redstoneWireTextures[0] = terrain.addTexture(Multiproto.NAMESPACE.id("block/redstone_dust_cross")).index;
             terrain.addTexture(Multiproto.NAMESPACE.id("block/redstone_dust_line"));
             redstoneWireTextures[1] = terrain.addTexture(Multiproto.NAMESPACE.id("block/redstone_dust_cross_on")).index;
@@ -49,7 +50,7 @@ public class TextureParityHelper {
             Block.REDSTONE_WIRE.textureId = 164;
         }
         Minecraft mc = (Minecraft) FabricLoader.getInstance().getGameInstance();
-        if (mc.worldRenderer != null) mc.worldRenderer.method_1537();
+        if (mc.worldRenderer != null) mc.worldRenderer.reload();
         Multiproto.LOGGER.info("Registered version parity textures");
     }
 }

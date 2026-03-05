@@ -1,5 +1,6 @@
 package com.github.zr0n1.multiproto.parity.optional;
 
+import com.github.zr0n1.multiproto.Config;
 import com.github.zr0n1.multiproto.Multiproto;
 import com.github.zr0n1.multiproto.protocol.ProtocolVersion;
 import com.github.zr0n1.multiproto.protocol.ProtocolVersionManager;
@@ -16,10 +17,10 @@ public class TranslationParityHelper {
     }
 
     public static void replaceBefore(ProtocolVersion target, Block block, String key) {
-        block.setTranslationKey((ProtocolVersionManager.isBefore(target) && Multiproto.config.translationParity ? "multiproto." : "") + key);
+        block.setTranslationKey((ProtocolVersionManager.isBeforeWithAlphaPlace(target) && Config.config.translationParity ? "multiproto." : "") + key);
     }
 
     public static void replaceBefore(ProtocolVersion target, Item item, String key) {
-        item.setTranslationKey((ProtocolVersionManager.isBefore(target) && Multiproto.config.translationParity ? "multiproto." : "") + key);
+        item.setTranslationKey((ProtocolVersionManager.isBeforeWithAlphaPlace(target) && Config.config.translationParity ? "multiproto." : "") + key);
     }
 }
